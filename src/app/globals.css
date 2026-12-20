@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #061018;
+  --ink-2: #0a1724;
+  --panel: #0e1d2c;
+  --panel-2: #132536;
+  --line: rgba(164, 206, 220, 0.14);
+  --text: #e8eef4;
+  --muted: #8ea3b5;
+  --cyan: #4fd2e8;
+  --cyan-2: #1aa8c4;
+  --gold: #f0b45a;
+  --gold-2: #d7922f;
+  --up: #3dd68c;
+  --down: #ff6b7a;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-cyan: var(--cyan);
+  --color-gold: var(--gold);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-fraunces);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(79, 210, 232, 0.12), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(240, 180, 90, 0.08), transparent 50%),
+    var(--ink);
+  color: var(--text);
+  font-family: var(--font-outfit), "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(164, 206, 220, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(164, 206, 220, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(19, 37, 54, 0.92), rgba(14, 29, 44, 0.96));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f6c57a, var(--gold-2));
+  color: #1a1206;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(215, 146, 47, 0.28);
+}
+
+.btn-gold:hover {
+  filter: brightness(1.05);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.02);
+  white-space: nowrap;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(79, 210, 232, 0.45);
+}
+
+.tone-up {
+  color: var(--up);
+}
+
+.tone-down {
+  color: var(--down);
+}
+
+.tone-flat {
+  color: var(--muted);
+}
+
+.prose-legal p,
+.prose-legal li,
+.guide-copy p,
+.guide-copy li {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.guide-copy ol,
+.guide-copy ul {
+  margin: 0.4rem 0 0.2rem;
+  padding-left: 1.25rem;
+}
+
+.guide-copy ol {
+  list-style: decimal;
+}
+
+.guide-copy ul {
+  list-style: disc;
+}
+
+.guide-copy li + li {
+  margin-top: 0.45rem;
+}
+
+.guide-copy .formula {
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text);
+  background: rgba(6, 16, 24, 0.45);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+}
+
+.scroll-mt-24 {
+  scroll-margin-top: 6rem;
+}
+
+.prose-legal h2,
+.guide-copy h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.4rem;
+  color: var(--text);
+  scroll-margin-top: 6rem;
+}
+
+.guide-copy h2:first-child {
+  margin-top: 0;
+}
+
+.guide-copy a {
+  color: var(--cyan);
+}
