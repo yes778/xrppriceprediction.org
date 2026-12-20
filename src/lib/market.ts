@@ -1,5 +1,3 @@
-import { cacheLife } from "next/cache";
-
 export type PricePoint = { t: number; p: number };
 
 export type ChartRange = "24h" | "7d" | "30d" | "1y";
@@ -31,7 +29,11 @@ const HEADERS = {
 };
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, { headers: HEADERS });
+  const response = await fetch(url, {
+    headers: HEADERS,
+    next: { revalidate: 600 },
+    signal: AbortSignal.timeout(8000),
+  });
   if (!response.ok) {
     throw new Error(`Request failed (${response.status}) for ${url}`);
   }
@@ -174,9 +176,6 @@ async function fromBinance(): Promise<Partial<MarketSnapshot>> {
 }
 
 export async function getMarketSnapshot(): Promise<MarketSnapshot> {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 600, expire: 3600 });
-
   const snapshot = emptyMarket();
   const [gecko, geckoSimple, coinlore, binance] = await Promise.allSettled([
     fromCoinGecko(),
@@ -253,8 +252,6 @@ async function getChart(range: ChartRange): Promise<PricePoint[]> {
 }
 
 export async function getDailyHistory(): Promise<PricePoint[]> {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 600, expire: 3600 });
   try {
     return await getBinanceKlines("1d", 365);
   } catch {
@@ -267,8 +264,6 @@ export async function getDailyHistory(): Promise<PricePoint[]> {
 }
 
 export async function getCharts(): Promise<Record<ChartRange, PricePoint[]>> {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 600, expire: 3600 });
   const [h24, d7, d30, y1] = await Promise.all([
     getChart("24h"),
     getChart("7d"),

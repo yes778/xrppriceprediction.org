@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import { getDailyHistory, getMarketSnapshot, type MarketSnapshot, type PricePoint } from "./market";
 
 export type Bias = "bullish" | "neutral" | "bearish";
@@ -242,8 +241,6 @@ export function buildPrediction(
 }
 
 export async function getForecastBundle() {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 600, expire: 3600 });
   const [market, daily] = await Promise.all([getMarketSnapshot(), getDailyHistory()]);
   return { market, daily, model: buildPrediction(market, daily) };
 }
