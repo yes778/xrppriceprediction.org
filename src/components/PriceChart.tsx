@@ -1,104 +1,114 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type { ChartRange, PricePoint } from "@/lib/market";
-import { formatPrice } from "@/lib/format";
+import { useEffect, useId, useRef } from "react";
+import type { ChartRange } from "@/lib/market";
 
-const RANGES: { id: ChartRange; label: string }[] = [
-  { id: "24h", label: "24H" },
-  { id: "7d", label: "7D" },
-  { id: "30d", label: "30D" },
-  { id: "1y", label: "1Y" },
-];
+const INTERVALS: Record<ChartRange, string> = {
+  "24h": "15",
+  "7d": "60",
+  "30d": "240",
+  "1y": "D",
+};
+
+function chartHeight() {
+  return window.matchMedia("(min-width: 640px)").matches ? "520px" : "420px";
+}
 
 export function PriceChart({
-  charts,
   initialRange = "7d",
 }: {
-  charts: Record<ChartRange, PricePoint[]>;
   initialRange?: ChartRange;
 }) {
-  const [range, setRange] = useState<ChartRange>(initialRange);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const widgetId = useId().replace(/:/g, "");
 
-  const geometry = useMemo(() => {
-    const points = charts[range] ?? [];
-    if (points.length < 2) return null;
-    const width = 760;
-    const height = 280;
-    const pad = 18;
-    const prices = points.map((point) => point.p);
-    const min = Math.min(...prices);
-    const max = Math.max(...prices);
-    const span = Math.max(max - min, max * 0.01, 0.0001);
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
 
-    const coords = points.map((point, index) => {
-      const x = pad + (index / (points.length - 1)) * (width - pad * 2);
-      const y = pad + ((max - point.p) / span) * (height - pad * 2);
-      return { x, y, ...point };
+    const lockSize = () => {
+      const height = chartHeight();
+      if (
+        container.style.getPropertyValue("height") !== height ||
+        container.style.getPropertyPriority("height") !== "important"
+      ) {
+        container.style.setProperty("width", "100%", "important");
+        container.style.setProperty("height", height, "important");
+        container.style.setProperty("min-height", height, "important");
+      }
+    };
+
+    container.replaceChildren();
+    lockSize();
+
+    const widget = document.createElement("div");
+    widget.className = "tradingview-widget-container__widget";
+    widget.id = `tradingview_${widgetId}`;
+    widget.style.height = "100%";
+    widget.style.width = "100%";
+
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.type = "text/javascript";
+    script.async = true;
+    script.text = JSON.stringify({
+      autosize: true,
+      symbol: "BITSTAMP:XRPUSD",
+      interval: INTERVALS[initialRange],
+      timezone: "Etc/UTC",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      backgroundColor: "rgba(14, 29, 44, 1)",
+      hide_top_toolbar: false,
+      hide_legend: false,
+      allow_symbol_change: false,
+      save_image: false,
+      calendar: false,
+      support_host: "https://www.tradingview.com",
     });
 
-    const line = coords.map((point) => `${point.x},${point.y}`).join(" ");
-    const area = `${pad},${height - pad} ${line} ${width - pad},${height - pad}`;
-    const up = points[points.length - 1].p >= points[0].p;
+    const observer = new MutationObserver(lockSize);
+    observer.observe(container, { attributes: true, attributeFilter: ["style"] });
+    window.addEventListener("resize", lockSize);
 
-    return { width, height, coords, line, area, min, max, up };
-  }, [charts, range]);
+    container.appendChild(widget);
+    container.appendChild(script);
+    lockSize();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", lockSize);
+      container.replaceChildren();
+    };
+  }, [initialRange, widgetId]);
 
   return (
-    <div className="panel p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="panel overflow-hidden p-4 sm:p-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-muted">XRP / USD</p>
           <h2 className="font-display text-2xl">Price chart</h2>
         </div>
-        <div className="flex rounded-full border border-line p-1">
-          {RANGES.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setRange(item.id)}
-              className={`rounded-full px-3 py-1.5 text-sm ${
-                range === item.id ? "bg-cyan text-ink" : "text-muted"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        <p className="text-xs text-muted">TradingView · BITSTAMP:XRPUSD</p>
       </div>
-
-      {!geometry ? (
-        <p className="mt-8 text-sm text-muted">Chart data is temporarily unavailable.</p>
-      ) : (
-        <div className="mt-4">
-          <svg
-            viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-            className="h-64 w-full"
-            role="img"
-            aria-label={`XRP price chart for ${range}`}
-          >
-            <defs>
-              <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor={geometry.up ? "#3dd68c" : "#ff6b7a"} stopOpacity="0.28" />
-                <stop offset="100%" stopColor={geometry.up ? "#3dd68c" : "#ff6b7a"} stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <polygon points={geometry.area} fill="url(#chartFill)" />
-            <polyline
-              points={geometry.line}
-              fill="none"
-              stroke={geometry.up ? "#3dd68c" : "#ff6b7a"}
-              strokeWidth="3"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            />
-          </svg>
-          <div className="mt-2 flex justify-between text-xs text-muted">
-            <span>Low {formatPrice(geometry.min)}</span>
-            <span>High {formatPrice(geometry.max)}</span>
-          </div>
-        </div>
-      )}
+      <div
+        ref={containerRef}
+        className="tradingview-widget-container mt-4 w-full"
+        style={{ width: "100%", height: 520, minHeight: 520 }}
+      />
+      <p className="mt-3 text-xs text-muted">
+        Chart by{" "}
+        <a
+          href="https://www.tradingview.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-cyan"
+        >
+          TradingView
+        </a>
+        . The widget draws XRP/USD candles in the browser from TradingView market data.
+      </p>
     </div>
   );
 }

@@ -26,9 +26,9 @@ export default function PrivacyPage() {
         </p>
         <h2>Cookies</h2>
         <p>
-          The first version of this site does not set advertising cookies of its own. Third-party
-          exchanges you visit after clicking a buy button may set their own cookies under their
-          policies.
+          The first version of this site does not set advertising cookies of its own. The XRP price
+          chart loads a TradingView widget, and TradingView may set its own cookies under its policy.
+          Third-party exchanges you visit after clicking a buy button may also set their own cookies.
         </p>
         <h2>Third-party links</h2>
         <p>

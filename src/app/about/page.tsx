@@ -25,7 +25,8 @@ export default function AboutPage() {
         </p>
         <h2>Data sources</h2>
         <p>
-          Spot prices and candlesticks come from Binance public market data. Market capitalization,
+          Spot prices and history closes come from Binance public market data. The price chart is a
+          TradingView widget for BITSTAMP:XRPUSD. Market capitalization,
           ranking, volume, and backup figures come from CoinGecko, with Coinlore used if CoinGecko
           is unavailable. Data is cached and refreshed about every 10 minutes. Figures can lag the
           live order book.

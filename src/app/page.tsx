@@ -22,7 +22,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const [{ market, charts }, { model }] = await Promise.all([
+  const [{ market }, { model }] = await Promise.all([
     getDashboardData(),
     getForecastBundle(),
   ]);
@@ -98,7 +98,7 @@ export default async function HomePage() {
         <RiskNotice />
       </section>
 
-      <PriceChart charts={charts} />
+      <PriceChart />
       <ExchangeCTA
         title="See live XRP trading"
         subtitle="Open a spot market after you review the chart. We show Binance and Gate first so you can compare fills."

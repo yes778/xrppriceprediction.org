@@ -155,7 +155,7 @@ export default async function PricePage() {
       <MarketStats market={market} />
       <RiskNotice />
       <ExchangeCTA title="Buy XRP at the live market" />
-      <PriceChart charts={charts} initialRange="24h" />
+      <PriceChart initialRange="24h" />
 
       {spot && (
         <section className="panel max-w-full overflow-hidden" id="xrp-to-usd">

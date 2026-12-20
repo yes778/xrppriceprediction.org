@@ -15,7 +15,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "Where does the XRP price data come from?",
-    a: "Spot prices and candles come from public Binance market data. Market cap, ranking, and volume come from CoinGecko, with Coinlore as a backup. Figures refresh about every 10 minutes.",
+    a: "Spot prices and history closes come from public Binance market data. The price chart is a TradingView widget for BITSTAMP:XRPUSD. Market cap, ranking, and volume come from CoinGecko, with Coinlore as a backup. Figures refresh about every 10 minutes.",
   },
   {
     q: "Does this website sell XRP?",
@@ -147,11 +147,11 @@ export const HISTORY_FAQ: FaqItem[] = [
   },
   {
     q: "What is the difference between the 7-day and 1-year XRP chart?",
-    a: "The 7-day chart uses hourly closes, so short swings stay visible. The 1-year chart uses daily closes, so the longer path is easier to read. Both charts plot closing prices from the same public market feed.",
+    a: "The price chart is a TradingView widget for BITSTAMP:XRPUSD. You can change the interval inside the widget. The tables on this page still use this site's own 24-hour, 7-day, 30-day, and 1-year closes.",
   },
   {
     q: "Why can the chart high differ from the 24-hour high?",
-    a: "The 24-hour high and low come from the live session ticker. Chart highs and lows are the highest and lowest closes plotted for that window. A wick can print a session high that never becomes a close, so the two figures can differ.",
+    a: "The 24-hour high and low come from the live session ticker. Period-table highs and lows are the highest and lowest closes in that window. A wick can print a session high that never becomes a close, so the two figures can differ.",
   },
   {
     q: "Does XRP price history predict the next move?",
@@ -163,7 +163,7 @@ export const HISTORY_FAQ: FaqItem[] = [
   },
   {
     q: "How often is XRP price history updated?",
-    a: "Chart points and daily closes refresh with market data about every 10 minutes. The last updated time is shown at the top of this page. The latest daily row can still be the current UTC day in progress.",
+    a: "Period-table closes and daily closes refresh with market data about every 10 minutes. The TradingView chart updates in the browser on its own feed. The last updated time is shown at the top of this page. The latest daily row can still be the current UTC day in progress.",
   },
   {
     q: "Where can I see the live XRP price after checking history?",

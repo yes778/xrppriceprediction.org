@@ -208,7 +208,7 @@ export default async function HistoryPage() {
       <RiskNotice />
 
       <section id="price-chart">
-        <PriceChart charts={charts} initialRange="30d" />
+        <PriceChart initialRange="30d" />
       </section>
 
       <section className="panel max-w-full overflow-hidden" id="period-moves">
@@ -332,7 +332,7 @@ export default async function HistoryPage() {
         {day && market.high24h && market.low24h ? (
           <p>
             The live 24-hour session high is {formatPrice(market.high24h)} and the session low is{" "}
-            {formatPrice(market.low24h)}. The 24-hour chart on this page shows a highest close of{" "}
+            {formatPrice(market.low24h)}. The 24-hour window on this page shows a highest close of{" "}
             {formatPrice(day.high)} and a lowest close of {formatPrice(day.low)}. Session highs and
             lows can sit outside the closes.
           </p>
@@ -390,8 +390,9 @@ export default async function HistoryPage() {
         </p>
         <ul>
           <li>This page covers recent history through one year. It is not a full archive back to the first XRP trades.</li>
-          <li>Chart points are closes. A brief wick can print a high or low that never appears as a close.</li>
-          <li>The 24-hour, 7-day, 30-day, and 1-year charts use different candle sizes, listed in the period table.</li>
+          <li>Period-table points are closes. A brief wick can print a high or low that never appears as a close.</li>
+          <li>The 24-hour, 7-day, 30-day, and 1-year windows use different close intervals, listed in the period table.</li>
+          <li>The chart above is a TradingView widget. Change the interval inside the widget to inspect a different candle size.</li>
           <li>The newest daily close can change until the UTC day ends.</li>
           <li>Another exchange can show a slightly different XRP price because each venue has its own order book.</li>
         </ul>
@@ -406,8 +407,8 @@ export default async function HistoryPage() {
 
         <h2>Where the XRP price history comes from</h2>
         <p>
-          Chart closes come from public Binance XRPUSDT candles, with CoinGecko as the backup if that
-          feed is unavailable. The current market snapshot source is {sourceLabel(market.source)},
+          Period-table closes come from public Binance XRPUSDT candles, with CoinGecko as the backup if that
+          feed is unavailable. The chart is the TradingView BITSTAMP:XRPUSD widget. The current market snapshot source is {sourceLabel(market.source)},
           last updated {updated}. Data is cached and refreshed about every 10 minutes, so the latest
           point can lag a fast tape.
         </p>

@@ -21,11 +21,11 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "XRP Price Prediction 2026 & 2030 | Live XRP Forecast",
+    default: "XRP Price Prediction 2027 & 2030 | Live XRP Forecast",
     template: "%s | XRP Price Prediction",
   },
   description:
-    "XRP price prediction for the next 7 days, 30 days, 2026 and 2030. Live XRP price, charts, calculator, and a simple guide to buying XRP.",
+    "XRP price prediction for the next 7 days, 30 days, 2027 and 2030. Live XRP price, charts, calculator, and a simple guide to buying XRP.",
   applicationName: SITE.name,
   alternates: { canonical: "/" },
   openGraph: {
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     locale: SITE.locale,
     url: SITE.url,
     siteName: SITE.name,
-    title: "XRP Price Prediction 2026 & 2030 | Live XRP Forecast",
+    title: "XRP Price Prediction 2027 & 2030 | Live XRP Forecast",
     description:
-      "XRP price prediction for the next 7 days, 30 days, 2026 and 2030. Live XRP price, charts, calculator, and a simple guide to buying XRP.",
+      "XRP price prediction for the next 7 days, 30 days, 2027 and 2030. Live XRP price, charts, calculator, and a simple guide to buying XRP.",
   },
   keywords: [
     "xrp price prediction",
     "xrp forecast",
-    "xrp price prediction 2026",
+    "xrp price prediction 2027",
     "xrp price prediction 2030",
     "xrp price",
   ],
